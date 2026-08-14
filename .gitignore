@@ -1,0 +1,18 @@
+# Dependencies
+**/node_modules/
+
+# Environment and secrets
+**/.env
+**/.env.*
+!**/.env.example
+**/auth_sessions/
+
+# Runtime logs
+**/*.log
+
+# Generated release archives
+*.zip
+
+# Build output
+**/dist/
+**/build/

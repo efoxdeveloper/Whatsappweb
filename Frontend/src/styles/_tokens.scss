@@ -1,0 +1,47 @@
+:root {
+  --primary: #00C389;
+  --primary-hover: #00A879;
+  --primary-dark: #00845F;
+  --primary-light: #E7F8F2;
+
+  --background: #FAFAFA;
+  --surface: #FFFFFF;
+  --border: #E2E7E6;
+
+  --text-primary: #202124;
+  --text-secondary: #667085;
+
+  --whatsapp: #25D366;
+  --success: #12B76A;
+  --warning: #F79009;
+  --error: #D92D20;
+
+  --brand-primary: var(--primary);
+  --brand-primary-hover: var(--primary-hover);
+  --brand-primary-soft: var(--primary-light);
+  --brand-secondary: var(--warning);
+  --brand-secondary-soft: #FFF6EA;
+  --whatsapp-green: var(--whatsapp);
+  --whatsapp-green-dark: var(--primary-dark);
+  --whatsapp-green-soft: #EAFBF1;
+  --ink-primary: var(--text-primary);
+  --ink-secondary: var(--text-secondary);
+  --ink-muted: #7A8699;
+  --surface-page: var(--background);
+  --surface-card: var(--surface);
+  --surface-sidebar: #111315;
+  --surface-sidebar-hover: #24282C;
+  --surface-sidebar-active: #1B2E29;
+  --surface-sidebar-border: #2B3034;
+  --surface-sidebar-text: #F5F7F7;
+  --surface-sidebar-muted: #A7ADB2;
+  --border-subtle: var(--border);
+  --border-strong: #CBD8D5;
+  --status-success: var(--success);
+  --status-warning: var(--warning);
+  --status-danger: var(--error);
+  --status-info: var(--primary-dark);
+  --header-height: 48px;
+  --sidebar-width: 240px;
+  --sidebar-rail-width: 48px;
+}
