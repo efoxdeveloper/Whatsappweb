@@ -2,6 +2,9 @@ import compression from 'compression';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pinoHttp } from 'pino-http';
 import { config } from './config.js';
 import { query } from './db/pool.js';
@@ -49,6 +52,31 @@ export function createApp() {
   app.use('/api/v1/admin/wallet', adminWalletRouter);
   app.use('/api/v1/admin/users', adminUserRoutes);
 
+  const frontendDistDir = findFrontendDistDir();
+  if (frontendDistDir) {
+    app.use(express.static(frontendDistDir, { index: false }));
+    app.get(/.*/, (req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api/') || req.path === '/health' || req.path.includes('.')) {
+        return next();
+      }
+      return res.sendFile(join(frontendDistDir, 'index.html'));
+    });
+  }
+
   app.use(errorHandler);
   return app;
+}
+
+function findFrontendDistDir() {
+  const backendDistDir = dirname(fileURLToPath(import.meta.url));
+  const configuredDir = config.FRONTEND_DIST_DIR ? resolve(config.FRONTEND_DIST_DIR) : undefined;
+  const candidates = [
+    configuredDir,
+    resolve(backendDistDir, '../../Frontend/dist'),
+    resolve(backendDistDir, '../../frontend'),
+    resolve(process.cwd(), '../Frontend/dist'),
+    resolve(process.cwd(), '../frontend'),
+  ].filter((candidate): candidate is string => Boolean(candidate));
+
+  return candidates.find((candidate) => existsSync(join(candidate, 'index.html')));
 }

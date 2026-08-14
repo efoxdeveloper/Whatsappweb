@@ -370,7 +370,7 @@ export function ApiDocumentationPage() {
     </div>
   );
 
-  const baseUrl = 'http://localhost:5004/api/v1';
+    const baseUrl = 'http://localhost:5002/api/v1';
   const signIn = `curl -X POST ${baseUrl}/auth/signin \\
   -H "Content-Type: application/json" \\
   -d '{

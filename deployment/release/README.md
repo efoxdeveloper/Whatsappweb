@@ -31,7 +31,7 @@ Required values:
 
 ```env
 NODE_ENV=production
-PORT=5004
+PORT=5002
 DATABASE_URL=postgres://USER:PASSWORD@127.0.0.1:5432/relaywa
 JWT_SECRET=replace-with-a-long-random-secret
 CORS_ORIGIN=https://your-domain.com
@@ -58,7 +58,7 @@ This installs backend production packages and runs database migrations.
 In another PowerShell:
 
 ```powershell
-Invoke-RestMethod http://localhost:5004/health
+Invoke-RestMethod http://localhost:5002/health
 ```
 
 Expected:
@@ -76,26 +76,17 @@ cd D:\RelayWA
 .\scripts\install-nssm-service.ps1
 ```
 
-## 5. Serve Frontend
+## 5. Frontend And Backend On One Port
 
-Point IIS site physical path to:
+The Node backend serves the built frontend and API together on port `5002`. No separate frontend process is required.
 
-```text
-D:\RelayWA\frontend
-```
-
-Use the included:
+For direct access, open:
 
 ```text
-D:\RelayWA\frontend\web.config
+http://your-server:5002
 ```
 
-It serves the React frontend and proxies:
-
-```text
-/api/v1/* -> http://127.0.0.1:5004/api/v1/*
-/health   -> http://127.0.0.1:5004/health
-```
+If IIS or Nginx handles HTTPS, proxy the public site to the Node process on `127.0.0.1:5002`.
 
 Final test:
 

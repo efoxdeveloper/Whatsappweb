@@ -1,6 +1,6 @@
 import type { ApiKey, Contact, ContactFieldDefinition, ContactGroup, Conversation, Message, MessageRecurrence, MessageTemplate, PlatformUsersOverview, Tenant, WalletAdminOverview, WalletOverview, Webhook, WhatsAppSession } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:5004/api/v1' : '/api/v1');
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:5002/api/v1' : '/api/v1');
 
 function getStoredToken() {
   try {

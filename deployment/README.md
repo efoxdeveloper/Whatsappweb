@@ -6,12 +6,12 @@ Recommended production shape:
 
 - Public URL: `https://your-domain.com`
 - Frontend: static files from `Frontend/dist`
-- Backend: Node service on `127.0.0.1:5004`
+- Backend and frontend: Node service on `127.0.0.1:5002`
 - API URL used by browser: `https://your-domain.com/api/v1/...`
 - Reverse proxy:
-  - `/api/v1/*` -> `http://127.0.0.1:5004/api/v1/*`
-  - `/health` -> `http://127.0.0.1:5004/health`
-  - everything else -> frontend `index.html`
+  - `/api/v1/*` -> `http://127.0.0.1:5002/api/v1/*`
+  - `/health` -> `http://127.0.0.1:5002/health`
+  - everything else -> `http://127.0.0.1:5002`
 
 ## Build
 
@@ -35,7 +35,7 @@ Important values:
 
 ```env
 NODE_ENV=production
-PORT=5004
+PORT=5002
 CORS_ORIGIN=https://your-domain.com
 DATABASE_URL=postgres://USER:PASSWORD@HOST:5432/relaywa
 JWT_SECRET=replace-with-a-long-random-secret
@@ -64,12 +64,14 @@ nssm set RelayWA-Backend AppEnvironmentExtra NODE_ENV=production
 nssm start RelayWA-Backend
 ```
 
-## Reverse Proxy
+## Reverse Proxy (optional)
 
 Choose one:
 
-- IIS: use `deployment\iis\web.config`
-- Nginx for Windows: use `deployment\nginx\relaywa.conf`
+- IIS: use `deployment\iis\web.config` if HTTPS termination is handled by IIS.
+- Nginx for Windows: use `deployment\nginx\relaywa.conf` if HTTPS termination is handled by Nginx.
+
+The Node process serves both the API and the built frontend on port `5002`, so no separate frontend server is required.
 
 After proxy setup, test:
 
